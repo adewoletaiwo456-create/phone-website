@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PulseCart | Mobile Phone Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="mobile-app.css" />
+</head>
+<body>
+  <div class="splash-screen" id="splashScreen">
+    <div class="splash-card">
+      <div class="logo-badge">P</div>
+      <h1>PulseCart</h1>
+      <p>Experience premium phone shopping in one seamless app.</p>
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <main class="app-shell" id="appShell">
+    <section class="screen auth-screen active" id="authScreen">
+      <div class="auth-panel glass-card">
+        <div class="auth-header">
+          <h2>Welcome back</h2>
+          <p>Sign in to continue shopping the latest phones and accessories.</p>
+        </div>
+        <div class="auth-tabs">
+          <button class="tab-btn active" data-target="loginPanel">Login</button>
+          <button class="tab-btn" data-target="signupPanel">Sign Up</button>
+        </div>
+
+        <div class="auth-body">
+          <form class="auth-form" id="loginPanel">
+            <label>Email</label>
+            <input type="email" id="loginEmail" placeholder="you@example.com" required />
+            <label>Password</label>
+            <div class="password-field">
+              <input type="password" id="loginPassword" placeholder="Enter password" required />
+              <button type="button" class="toggle-pass" data-target="loginPassword">👁</button>
+            </div>
+            <div class="form-row spaced">
+              <label class="remember-label"><input type="checkbox" id="rememberMe" /> Remember me</label>
+              <button type="button" class="link-btn" id="forgotPasswordBtn">Forgot?</button>
+            </div>
+            <button type="submit" class="btn btn-primary">Sign In</button>
+            <p class="form-note">or continue with</p>
+            <div class="social-row">
+              <button type="button" class="social-btn google">Google</button>
+              <button type="button" class="social-btn facebook">Facebook</button>
+              <button type="button" class="social-btn apple">Apple</button>
+            </div>
+          </form>
+
+          <form class="auth-form hidden" id="signupPanel">
+            <label>Full Name</label>
+            <input type="text" id="signupName" placeholder="John Doe" required />
+            <label>Email</label>
+            <input type="email" id="signupEmail" placeholder="you@example.com" required />
+            <label>Password</label>
+            <div class="password-field">
+              <input type="password" id="signupPassword" placeholder="Create a password" required />
+              <button type="button" class="toggle-pass" data-target="signupPassword">👁</button>
+            </div>
+            <label>Phone</label>
+            <input type="tel" id="signupPhone" placeholder="+1 800 555 0142" required />
+            <button type="submit" class="btn btn-primary">Create Account</button>
+            <p class="form-note">By signing up, you agree to our terms and privacy policy.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen auth-screen hidden" id="forgotScreen">
+      <div class="auth-panel glass-card">
+        <div class="auth-header">
+          <h2>Reset password</h2>
+          <p>Enter your email and we will send password recovery instructions.</p>
+        </div>
+        <form id="forgotForm">
+          <label>Email</label>
+          <input type="email" id="forgotEmail" placeholder="you@example.com" required />
+          <button type="submit" class="btn btn-primary">Send OTP</button>
+          <button type="button" class="btn btn-secondary outline" id="backToLoginBtn">Back to Login</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="screen auth-screen hidden" id="otpScreen">
+      <div class="auth-panel glass-card">
+        <div class="auth-header">
+          <h2>OTP Verification</h2>
+          <p>Enter the code sent to your email to continue.</p>
+        </div>
+        <form id="otpForm">
+          <div class="otp-grid">
+            <input type="text" maxlength="1" class="otp-input" />
+            <input type="text" maxlength="1" class="otp-input" />
+            <input type="text" maxlength="1" class="otp-input" />
+            <input type="text" maxlength="1" class="otp-input" />
+          </div>
+          <button type="submit" class="btn btn-primary">Verify OTP</button>
+          <p class="small-text">Didn't receive it? <button type="button" class="link-btn" id="resendOtpBtn">Resend code</button></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="screen app-screen hidden" id="homeScreen">
+      <header class="top-bar glass-card">
+        <div>
+          <p class="caption">Hello, <span id="userNameDisplay">Guest</span></p>
+          <h1>Phone Store</h1>
+        </div>
+        <button class="icon-btn" id="notificationBtn">🔔<span class="badge" id="notifBadge">3</span></button>
+      </header>
+
+      <div class="screen-content">
+        <div class="search-card glass-card">
+          <input type="search" id="homeSearch" placeholder="Search phones, earbuds, cases..." />
+          <button class="icon-btn">🔍</button>
+        </div>
+
+        <div class="slider-card glass-card" id="featuredSlider">
+          <div class="slider-head">
+            <div>
+              <span>Featured</span>
+              <h2>Top picks for you</h2>
+            </div>
+            <button class="link-btn small" id="viewAllBtn">View all</button>
+          </div>
+          <div class="slider-track" id="sliderTrack"></div>
+        </div>
+
+        <div class="category-strip">
+          <button class="category-pill active" data-category="all">All</button>
+          <button class="category-pill" data-category="smartphones">Phones</button>
+          <button class="category-pill" data-category="earbuds">Earbuds</button>
+          <button class="category-pill" data-category="smartwatches">Watches</button>
+          <button class="category-pill" data-category="chargers">Chargers</button>
+          <button class="category-pill" data-category="cases">Cases</button>
+        </div>
+
+        <section class="section-block glass-card">
+          <div class="section-header">
+            <h3>Trending now</h3>
+            <button class="link-btn small" id="trendingMoreBtn">See all</button>
+          </div>
+          <div class="product-grid" id="trendingGrid"></div>
+        </section>
+
+        <section class="section-block glass-card flash-banner">
+          <div>
+            <span>Flash sale</span>
+            <h3>Up to 45% off premium earbuds</h3>
+            <p>Limited time offer ending soon.</p>
+          </div>
+          <button class="btn btn-primary small" id="flashShopBtn">Shop sale</button>
+        </section>
+
+        <section class="section-block glass-card">
+          <div class="section-header">
+            <h3>Recommended</h3>
+          </div>
+          <div class="recommended-list" id="recommendedList"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="screen app-screen hidden" id="browseScreen">
+      <div class="screen-top glass-card">
+        <button class="back-btn" data-target="homeScreen">← Back</button>
+        <h2>Browse products</h2>
+      </div>
+      <div class="screen-content">
+        <div class="filter-row glass-card">
+          <div class="filter-item">
+            <label>Sort by</label>
+            <select id="sortSelect">
+              <option value="default">Recommended</option>
+              <option value="price-asc">Price low to high</option>
+              <option value="price-desc">Price high to low</option>
+              <option value="rating">Top rated</option>
+              <option value="popularity">Popularity</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label>Category</label>
+            <select id="categorySelect">
+              <option value="all">All</option>
+              <option value="smartphones">Smartphones</option>
+              <option value="earbuds">Earbuds</option>
+              <option value="smartwatches">Smartwatches</option>
+              <option value="chargers">Chargers</option>
+              <option value="cases">Cases</option>
+            </select>
+          </div>
+        </div>
+        <div class="browse-grid" id="browseGrid"></div>
+      </div>
+    </section>
+
+    <section class="screen app-screen hidden" id="productScreen">
+      <div class="screen-top glass-card">
+        <button class="back-btn" data-target="homeScreen">← Back</button>
+        <div class="tag-badge" id="productCategory">Smartphone</div>
+      </div>
+      <div class="screen-content product-detail-content">
+        <div class="image-gallery" id="imageGallery"></div>
+        <div class="product-detail-card glass-card">
+          <div class="detail-header">
+            <div>
+              <h2 id="detailTitle">Galaxy Neo X</h2>
+              <p id="detailSubtitle">Premium phone with advanced camera</p>
+            </div>
+            <button class="heart-btn" id="wishlistBtn">♡</button>
+          </div>
+          <div class="price-row">
+            <p class="price" id="detailPrice">$899</p>
+            <div class="rating-pill" id="detailRating">4.8 ★</div>
+          </div>
+          <p id="detailDescription">Experience exceptional speed, cinematic video, and long-lasting battery life in our flagship device.</p>
+          <div class="detail-meta">
+            <div><strong>Storage</strong><span id="detailStorage">256GB</span></div>
+            <div><strong>Color</strong><span id="detailColor">Midnight Blue</span></div>
+          </div>
+          <div class="quantity-row">
+            <button class="qty-btn" id="qtyDecrease">-</button>
+            <span id="qtyValue">1</span>
+            <button class="qty-btn" id="qtyIncrease">+</button>
+            <button class="btn btn-secondary add-wishlist" id="addWishlistBtn">Save for later</button>
+          </div>
+          <div class="product-actions">
+            <button class="btn btn-primary" id="addToCartBtn">Add to cart</button>
+            <button class="btn btn-secondary outline" id="buyNowBtn">Buy now</button>
+          </div>
+        </div>
+        <section class="related-card glass-card">
+          <h3>Related products</h3>
+          <div class="related-grid" id="relatedGrid"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="screen app-screen hidden" id="cartScreen">
+      <div class="screen-top glass-card">
+        <button class="back-btn" data-target="homeScreen">← Back</button>
+        <h2>Shopping cart</h2>
+      </div>
+      <div class="screen-content">
+        <div id="cartList"></div>
+        <div class="cart-summary glass-card">
+          <div class="summary-row"><span>Subtotal</span><span id="subtotalValue">$0</span></div>
+          <div class="summary-row"><span>Delivery</span><span id="deliveryValue">$0</span></div>
+          <div class="summary-row highlight"><span>Discount</span><span id="discountValue">$0</span></div>
+          <div class="summary-row total"><span>Total</span><span id="totalValue">$0</span></div>
+          <div class="coupon-row">
+            <input type="text" id="couponInput" placeholder="Coupon code" />
+            <button class="btn btn-primary small" id="applyCouponBtn">Apply</button>
+          </div>
+          <button class="btn btn-primary" id="checkoutBtn">Proceed to checkout</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen app-screen hidden" id="checkoutScreen">
+      <div class="screen-top glass-card">
+        <button class="back-btn" data-target="cartScreen">← Back</button>
+        <h2>Checkout</h2>
+      </div>
+      <div class="screen-content">
+        <section class="checkout-card glass-card">
+          <h3>Billing details</h3>
+          <label>Full name</label>
+          <input type="text" id="billingName" placeholder="John Doe" required />
+          <label>Email</label>
+          <input type="email" id="billingEmail" placeholder="you@example.com" required />
+          <label>Phone</label>
+          <input type="tel" id="billingPhone" placeholder="+1 800 555 0142" required />
+        </section>
+        <section class="checkout-card glass-card">
+          <h3>Shipping address</h3>
+          <label>Address</label>
+          <input type="text" id="shipAddress" placeholder="123 Tech Street" required />
+          <label>City</label>
+          <input type="text" id="shipCity" placeholder="San Francisco" required />
+          <label>Zip code</label>
+          <input type="text" id="shipPostal" placeholder="94103" required />
+        </section>
+        <section class="checkout-card glass-card">
+          <h3>Payment method</h3>
+          <div class="payment-options">
+            <label><input type="radio" name="paymentMethod" value="card" checked /> Card</label>
+            <label><input type="radio" name="paymentMethod" value="paypal" /> PayPal</label>
+            <label><input type="radio" name="paymentMethod" value="bank" /> Bank transfer</label>
+            <label><input type="radio" name="paymentMethod" value="mobile" /> Mobile pay</label>
+          </div>
+          <div class="payment-fields" id="paymentFields">
+            <label>Card number</label>
+            <input type="text" id="cardNumber" placeholder="•••• •••• •••• 1234" />
+            <div class="field-row">
+              <input type="text" id="cardExpiry" placeholder="MM/YY" />
+              <input type="text" id="cardCvc" placeholder="CVC" />
+            </div>
+          </div>
+        </section>
+        <div class="order-summary glass-card">
+          <h3>Order summary</h3>
+          <div class="summary-row"><span>Items</span><span id="checkoutItems">0</span></div>
+          <div class="summary-row"><span>Subtotal</span><span id="checkoutSubtotal">$0</span></div>
+          <div class="summary-row"><span>Delivery</span><span id="checkoutDelivery">$0</span></div>
+          <div class="summary-row highlight"><span>Discount</span><span id="checkoutDiscount">$0</span></div>
+          <div class="summary-row total"><span>Total</span><span id="checkoutTotal">$0</span></div>
+          <button class="btn btn-primary" id="confirmPaymentBtn">Pay Securely</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen app-screen hidden" id="orderScreen">
+      <div class="screen-top glass-card">
+        <button class="back-btn" data-target="homeScreen">← Back</button>
+        <h2>Order tracking</h2>
+      </div>
+      <div class="screen-content">
+        <div class="tracking-card glass-card">
+          <h3>Order #<span id="orderNumber">000</span></h3>
+          <p class="small-text" id="orderStatusText">Your order is being processed.</p>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="status-grid">
+            <div class="status-item active"><span>Processing</span></div>
+            <div class="status-item" id="statusShipped"><span>Shipped</span></div>
+            <div class="status-item" id="statusDelivered"><span>Delivered</span></div>
+          </div>
+          <button class="btn btn-primary" id="refreshOrderBtn">Refresh status</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen app-screen hidden" id="profileScreen">
+      <div class="screen-top glass-card">
+        <button class="back-btn" data-target="homeScreen">← Back</button>
+        <h2>Profile</h2>
+      </div>
+      <div class="screen-content">
+        <div class="profile-card glass-card">
+          <div class="profile-avatar" id="profileAvatar">A</div>
+          <div>
+            <h3 id="profileName">John Doe</h3>
+            <p id="profileEmail">john@example.com</p>
+          </div>
+          <button class="btn btn-secondary outline" id="editProfileBtn">Edit profile</button>
+        </div>
+        <div class="profile-section glass-card">
+          <h3>Saved addresses</h3>
+          <div id="addressList"></div>
+        </div>
+        <div class="profile-section glass-card">
+          <h3>Order history</h3>
+          <div id="historyList"></div>
+        </div>
+        <div class="profile-section glass-card">
+          <h3>Payment methods</h3>
+          <div id="paymentHistory"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen app-screen hidden" id="adminScreen">
+      <div class="screen-top glass-card">
+        <button class="back-btn" data-target="homeScreen">← Back</button>
+        <h2>Admin panel</h2>
+      </div>
+      <div class="screen-content">
+        <div class="admin-grid">
+          <div class="admin-card glass-card">
+            <h3>Sales</h3>
+            <p id="adminRevenue">$0</p>
+          </div>
+          <div class="admin-card glass-card">
+            <h3>Orders</h3>
+            <p id="adminOrders">0</p>
+          </div>
+          <div class="admin-card glass-card">
+            <h3>Users</h3>
+            <p id="adminUsers">0</p>
+          </div>
+        </div>
+        <div class="admin-panel glass-card">
+          <h3>Manage products</h3>
+          <div class="admin-form">
+            <input type="text" id="adminProductName" placeholder="Product name" />
+            <input type="text" id="adminProductPrice" placeholder="Price" />
+            <select id="adminProductCategory">
+              <option value="smartphones">Smartphones</option>
+              <option value="earbuds">Earbuds</option>
+              <option value="smartwatches">Smartwatches</option>
+              <option value="chargers">Chargers</option>
+              <option value="cases">Cases</option>
+            </select>
+            <input type="text" id="adminProductImage" placeholder="Image URL" />
+            <button class="btn btn-primary" id="adminAddProductBtn">Add product</button>
+          </div>
+          <div id="adminProductList" class="admin-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen app-screen hidden" id="supportScreen">
+      <div class="screen-top glass-card">
+        <button class="back-btn" data-target="homeScreen">← Back</button>
+        <h2>Support chat</h2>
+      </div>
+      <div class="screen-content">
+        <div class="chat-panel glass-card" id="chatPanel">
+          <div class="chat-messages" id="chatMessages"></div>
+          <div class="chat-actions">
+            <input type="text" id="chatInput" placeholder="Ask a question" />
+            <button class="btn btn-primary" id="sendChatBtn">Send</button>
+          </div>
+        </div>
+        <section class="faq-card glass-card">
+          <h3>FAQ</h3>
+          <div class="faq-item"><strong>How do I track my order?</strong><p>Open the tracking view after placing an order.</p></div>
+          <div class="faq-item"><strong>Can I change delivery address?</strong><p>Edit your saved address in the profile section.</p></div>
+          <div class="faq-item"><strong>What payment methods are supported?</strong><p>Card, PayPal, bank transfer, and mobile payment are available.</p></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav glass-card" id="bottomNav">
+    <button class="nav-item active" data-screen="homeScreen">Home</button>
+    <button class="nav-item" data-screen="browseScreen">Browse</button>
+    <button class="nav-item" data-screen="cartScreen">Cart</button>
+    <button class="nav-item" data-screen="orderScreen">Orders</button>
+    <button class="nav-item" data-screen="profileScreen">Profile</button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="mobile-app.js"></script>
+</body>
+</html>
